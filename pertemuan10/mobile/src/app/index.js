@@ -24,10 +24,12 @@ import {
 
 const emptyForm = { idMahasiswa: '', nama: '', prodi: '', angkatan: '' };
 
+// Mengambil pesan dari Error atau menyediakan pesan untuk kesalahan dengan bentuk lain.
 function errorMessage(error) {
   return error instanceof Error ? error.message : 'Terjadi kesalahan yang tidak diketahui.';
 }
 
+// Menampilkan daftar mahasiswa serta mengelola bottom sheet dan dialog CRUD.
 export default function MahasiswaScreen() {
   const insets = useSafeAreaInsets();
   const [students, setStudents] = useState([]);
@@ -39,6 +41,7 @@ export default function MahasiswaScreen() {
   const [form, setForm] = useState(emptyForm);
   const [formError, setFormError] = useState('');
 
+  // Memuat ulang daftar dan menyimpan status pemuatan atau pesan kesalahannya.
   const loadStudents = useCallback(async () => {
     setLoading(true);
     setLoadError('');
@@ -51,6 +54,7 @@ export default function MahasiswaScreen() {
     }
   }, []);
 
+  // Memuat daftar saat layar pertama dibuka; active mencegah pembaruan setelah layar dilepas.
   useEffect(() => {
     let active = true;
     getMahasiswa()
@@ -60,6 +64,7 @@ export default function MahasiswaScreen() {
     return () => { active = false; };
   }, []);
 
+  // Mengambil detail berdasarkan ID sebelum membuka bottom sheet.
   async function showDetail(id) {
     setBusy(true);
     try {
@@ -72,6 +77,7 @@ export default function MahasiswaScreen() {
     }
   }
 
+  // Memvalidasi form, lalu menambah atau mengubah data sesuai dialog yang aktif.
   async function save() {
     const clean = {
       idMahasiswa: form.idMahasiswa.trim(),
@@ -101,6 +107,7 @@ export default function MahasiswaScreen() {
     }
   }
 
+  // Menghapus mahasiswa yang dipilih, lalu memuat ulang daftar jika berhasil.
   async function remove() {
     setBusy(true);
     try {
@@ -115,6 +122,7 @@ export default function MahasiswaScreen() {
     }
   }
 
+  // Menutup dialog dan menghapus pesan form hanya saat tidak ada operasi berlangsung.
   const hideDialog = () => {
     if (!busy) {
       setDialog(null);
@@ -146,7 +154,7 @@ export default function MahasiswaScreen() {
               disabled={busy}
               onPress={() => { setForm(emptyForm); setFormError(''); setDialog('create'); }}
               style={styles.addButton}>
-              Tambah mahasiswa
+              Tambah Mahasiswa
             </Button>
             <View style={styles.sectionRow}>
               <Text variant="titleMedium" style={styles.sectionTitle}>Daftar mahasiswa</Text>

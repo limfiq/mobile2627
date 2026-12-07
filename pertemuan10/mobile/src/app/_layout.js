@@ -14,6 +14,7 @@ const theme = {
   },
 };
 
+// Membungkus seluruh layar dengan tema Paper, area aman, dan navigator Expo Router.
 export default function RootLayout() {
   return (
     <SafeAreaProvider>
